@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../components/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, sitePath } from '../data/site';
+
+const title = '使用指南｜LanRemote 局域网远控';
+const description = 'LanRemote 局域网与 USB 连接、系统权限、文件与剪贴板、故障排查、更新和卸载指南。';
+const entries = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
+const sections = await Promise.all(entries.map(async (entry) => ({
+  entry,
+  Content: (await render(entry)).Content,
+})));
+---
+
+<SiteLayout title={title} description={description}>
+  <section class="container page-hero">
+    <div class="eyebrow"><Icon name="network" size={16} />Connection guide</div>
+    <h1>从连接，到断开，都把边界说清楚。</h1>
+    <p>适用于 Windows 控制 Windows，以及 Windows 控制鸿蒙 PC / 2in1。指南按实际操作顺序组织，遇到问题时建议从网络和权限开始排查。</p>
+    <div class="hero-actions" style="margin-top:26px">
+      <a class="button button-primary" href={sitePath('download/')}>获取 Windows 客户端 <Icon name="arrow-right" size={18} /></a>
+      <a class="button button-secondary" href={site.releases} target="_blank" rel="noreferrer">查看 Releases <Icon name="external" size={16} /></a>
+    </div>
+  </section>
+
+  <section class="container" aria-label="使用指南内容">
+    <div class="callout" style="margin-top:0">
+      <strong>开始前：</strong>当前仅支持可信局域网或 HDC USB 调试通道。传输未加密、没有设备配对，不提供公网穿透。不要连接不可信设备或把服务暴露到公网。
+    </div>
+    <div class="guide-layout" style="margin-top:34px">
+      <nav class="guide-toc" aria-label="本页目录">
+        <h2>本页目录</h2>
+        {sections.map(({ entry }) => (
+          <a href={`#${entry.data.id}`}>{entry.data.title}</a>
+        ))}
+      </nav>
+
+      <div class="guide-content">
+        {sections.map(({ entry, Content }) => (
+          <section class="guide-section" id={entry.data.id} aria-labelledby={`${entry.data.id}-title`}>
+            <h2 id={`${entry.data.id}-title`}>{entry.data.title}</h2>
+            <Content />
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section section-compact">
+    <div class="cta-panel">
+      <div>
+        <div class="section-kicker">Still need help?</div>
+        <h2>问题已经定位，仍无法连接？</h2>
+        <p>请先记录系统版本、连接方式、发生时间和脱敏后的提示，再通过页脚显示的邮箱或个人站点反馈。不要发送密码或未脱敏画面。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-secondary" href={`mailto:${site.contactEmail}`}>
+          <Icon name="mail" size={18} />邮件反馈
+        </a>
+        <a class="text-link" href={sitePath('privacy/')} style="justify-content:center">查看隐私边界</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

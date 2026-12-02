@@ -1,0 +1,27 @@
+:root {
+  --bg: #070b12;
+  --bg-soft: #0a111c;
+  --panel: #0e1623;
+  --card: #121d2d;
+  --card-strong: #162337;
+  --line: #22304a;
+  --line-soft: #19263a;
+  --text: #e6edf7;
+  --text-dim: #a9bbd3;
+  --muted: #7c8fa9;
+  --muted-2: #8291a7;
+  --green: #3dd68c;
+  --green-deep: #17b978;
+  --blue: #4d9bff;
+  --blue-deep: #2f7bea;
+  --amber: #fbbf24;
+  --red: #ff7a7a;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  --container: 1200px;
+  --header-height: 72px;
+  --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}

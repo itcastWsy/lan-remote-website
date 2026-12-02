@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../components/SiteLayout.astro';
+import LegalDocument from '../components/LegalDocument.astro';
+
+const title = '用户协议｜LanRemote';
+const description = 'LanRemote 使用许可、可信网络要求、支持范围、功能边界与责任限制。';
+---
+
+<SiteLayout title={title} description={description}>
+  <LegalDocument slug="terms" />
+</SiteLayout>

@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site, sitePath } from '../data/site';
+import appIcon from '../assets/images/app-icon.png';
+
+const pathname = Astro.url.pathname;
+const links = [
+  { label: '产品', href: sitePath(), active: pathname === sitePath() || pathname === '/' },
+  { label: '支持范围', href: `${sitePath()}#platforms`, active: false },
+  { label: '使用指南', href: sitePath('guide/'), active: pathname.includes('/guide') },
+  { label: '隐私与安全', href: `${sitePath()}#privacy`, active: false },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href={sitePath()} aria-label="LanRemote 首页">
+      <Image src={appIcon} alt="" width={34} height={34} />
+      <span>LanRemote</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {links.map((link) => (
+        <a href={link.href} class:list={['nav-link', { active: link.active }]}>{link.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-link github-link" href={site.releasesRepository} target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 LanRemote Releases">
+        <Icon name="code" size={19} />
+      </a>
+      <a class="button button-small button-primary header-download" href={site.releases} target="_blank" rel="noreferrer">
+        下载 Windows
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav">
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航" hidden>
+    {links.map((link) => (
+      <a href={link.href} class:list={['mobile-nav-link', { active: link.active }]}>{link.label}</a>
+    ))}
+    <a href={sitePath('download/')} class="mobile-nav-link">下载与平台状态</a>
+    <a href={site.releases} target="_blank" rel="noreferrer" class="button button-primary mobile-download">
+      下载 Windows
+      <Icon name="external" size={16} />
+    </a>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.querySelector<HTMLElement>('#mobile-nav');
+
+  function closeNav(restoreFocus = false) {
+    if (!toggle || !nav) return;
+    const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+    nav.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '打开导航');
+    header?.classList.remove('nav-open');
+    if (restoreFocus && wasOpen) toggle.focus();
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (!nav) return;
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    nav.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+    header?.classList.toggle('nav-open', open);
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeNav()));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeNav(true);
+  });
+  window.addEventListener('scroll', () => {
+    header?.classList.toggle('scrolled', window.scrollY > 12);
+  }, { passive: true });
+</script>

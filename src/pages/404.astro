@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../components/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+import { sitePath } from '../data/site';
+
+const title = '页面未找到｜LanRemote';
+const description = '你访问的 LanRemote 页面不存在，可以返回首页或前往下载页。';
+---
+
+<SiteLayout title={title} description={description} noindex>
+  <section class="container not-found">
+    <div>
+      <div class="not-found-code" aria-hidden="true">404</div>
+      <h1>这个页面不存在或已被移动。</h1>
+      <p>链接可能已经变更。返回首页查看支持范围，或直接前往下载与平台状态。</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="button button-primary" href={sitePath()}>返回首页 <Icon name="arrow-right" size={18} /></a>
+        <a class="button button-secondary" href={sitePath('download/')}>查看下载</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

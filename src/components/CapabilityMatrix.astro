@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { capabilities, statusLabels, type CapabilityStatus } from '../data/capabilities';
+
+function statusClass(status: CapabilityStatus): string {
+  return `status status-${status}`;
+}
+
+function platformIcon(platform: string): 'monitor' | 'laptop' | 'phone' {
+  if (platform.includes('手机')) return 'phone';
+  if (platform.includes('macOS')) return 'laptop';
+  return 'monitor';
+}
+---
+
+<div class="capability-table" role="table" aria-label="平台与控制能力">
+  <div class="capability-row capability-head" role="row">
+    <span role="columnheader">平台</span>
+    <span role="columnheader">作为控制端</span>
+    <span role="columnheader">作为被控端</span>
+    <span role="columnheader">分发方式</span>
+  </div>
+  {capabilities.map((item) => (
+    <div class="capability-row" role="row">
+      <div class="capability-platform" role="cell">
+        <span class="platform-icon"><Icon name={platformIcon(item.platform)} size={21} /></span>
+        <span>
+          <strong>{item.platform}</strong>
+          <small>{item.note}</small>
+        </span>
+      </div>
+      <div role="cell"><span class={statusClass(item.control)}>{statusLabels[item.control]}</span></div>
+      <div role="cell"><span class={statusClass(item.controlled)}>{statusLabels[item.controlled]}</span></div>
+      <div class="distribution" role="cell">{item.distribution}</div>
+    </div>
+  ))}
+</div>

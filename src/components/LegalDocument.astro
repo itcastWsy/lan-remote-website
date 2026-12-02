@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import { site, sitePath } from '../data/site';
+
+interface Props {
+  slug: 'privacy' | 'terms';
+}
+
+const { slug } = Astro.props;
+const entries = await getCollection('legal');
+const entry = entries.find((item) => item.id === slug);
+
+if (!entry) {
+  throw new Error(`Missing legal document: ${slug}`);
+}
+
+const { Content } = await render(entry);
+const contact = site.contactEmail
+  ? `<a href="mailto:${site.contactEmail}">${site.contactEmail}</a>`
+  : '<a href="' + site.contactGithub + '" target="_blank" rel="noreferrer">GitHub 联系渠道</a>';
+---
+
+<div class="legal-layout">
+  <aside class="legal-meta" aria-label="文档信息">
+    <strong>生效日期</strong>
+    <span>{site.legalEffectiveDate}</span>
+    <strong style="margin-top:18px">适用产品</strong>
+    <span>Windows · 鸿蒙 PC / 2in1</span>
+    <strong style="margin-top:18px">文档</strong>
+    <a href={sitePath(slug === 'privacy' ? 'terms/' : 'privacy/')}>
+      {slug === 'privacy' ? '查看用户协议' : '查看隐私政策'}
+    </a>
+  </aside>
+
+  <article class="prose">
+    <div class="section-kicker">{slug === 'privacy' ? 'Privacy' : 'Terms'}</div>
+    <h1>{entry.data.title}</h1>
+    <p style="font-size:17px">{entry.data.description}</p>
+    <div class="callout callout-blue" set:html={`联系主体：${site.subject}。如有疑问，请通过${contact}联系我们。`} />
+    <Content />
+  </article>
+</div>

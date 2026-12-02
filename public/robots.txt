@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itcastWsy.github.io/lan-remote-website/sitemap-index.xml
